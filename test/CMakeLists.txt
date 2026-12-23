@@ -67,6 +67,17 @@ add_test(
 	COMMAND $<TARGET_FILE:cext_test0_c23>
 )
 
+# Replaces malloc/calloc/realloc/free for the whole process to inject
+# allocation failures, which relies on glibc's support for that.
+if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+	add_executable(hashtable_test_allocfail hashtable_test_allocfail.c)
+	target_link_libraries(hashtable_test_allocfail csnip)
+	add_test(
+		NAME hashtable_test_allocfail
+		COMMAND $<TARGET_FILE:hashtable_test_allocfail>
+	)
+endif()
+
 set_property(TARGET clopts_test0 PROPERTY C_STANDARD 11)
 set_property(TARGET limits_test PROPERTY C_STANDARD 11)
 set_property(TARGET runif_getf_test PROPERTY C_STANDARD 11)

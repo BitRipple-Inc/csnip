@@ -281,7 +281,11 @@
 		csnip_mem_Alloc(newcap, newarr, *err); \
 		if (err && *err) return 0; \
 		csnip_mem_Alloc(newcap, newocc, *err); \
-		if (err && *err) return 0; \
+		if (err && *err) { \
+			/* Don't leak the entry array */ \
+			csnip_mem_Free(newarr); \
+			return 0; \
+		} \
 		tbltype N = { \
 			.cap = newcap, \
 			.size = T->size, \
